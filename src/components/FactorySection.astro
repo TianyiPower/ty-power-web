@@ -32,11 +32,11 @@ import { factoryProfile } from '../data/siteData';
       }
     </div>
 
-    <!-- Real Workshop & Campus Photo Gallery (Touch Swipe on Mobile, 3x3 Clean Grid on Desktop) -->
+    <!-- Real Workshop & Campus Photo Gallery (Touch Swipe on Mobile, 4x2 Balanced Grid on Desktop) -->
     <div class="mt-9 sm:mt-12">
       <div class="mb-3.5 flex items-center justify-between gap-2">
         <h3 data-i18n="factory.tourTitle" class="text-sm font-semibold text-slate-900 sm:text-base">
-          Campus & Workshop Tour (9 Real Views)
+          Campus, Workshop & Team Gallery (8 Views)
         </h3>
         <span data-i18n="factory.swipeHint" class="shrink-0 text-xs text-slate-500 md:hidden">Swipe to browse</span>
         <span data-i18n="factory.clickHint" class="hidden shrink-0 text-xs text-slate-500 md:inline">
@@ -45,7 +45,7 @@ import { factoryProfile } from '../data/siteData';
       </div>
 
       <div
-        class="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:px-0 md:pb-0"
+        class="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-4 md:overflow-visible md:px-0 md:pb-0"
       >
         {
           factoryProfile.photos.map((photo, index) => (
