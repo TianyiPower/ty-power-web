@@ -55,14 +55,16 @@ const seriesQuoteUrl = `${companyInfo.contact.whatsappUrl}?text=${encodeURICompo
                 data-lightbox-title={series.name}
                 data-lightbox-badge={`${series.code} Series`}
                 data-lightbox-desc={`${series.voltageRange} · ${series.capacityRange}`}
-                class="flex aspect-[16/11] w-full items-center justify-center focus:outline-none"
+                class="relative block aspect-[4/3] w-full overflow-hidden focus:outline-none"
               >
-                <img
-                  src={series.image}
-                  alt={series.name}
-                  class="max-h-full max-w-full object-contain"
-                  loading="eager"
-                />
+                <span class="absolute inset-2 block">
+                  <img
+                    src={series.image}
+                    alt={series.name}
+                    class="block h-full w-full object-contain object-center"
+                    loading="eager"
+                  />
+                </span>
               </button>
 
               {
@@ -74,9 +76,9 @@ const seriesQuoteUrl = `${companyInfo.contact.whatsappUrl}?text=${encodeURICompo
                       data-lightbox-src={series.secondaryImage}
                       data-lightbox-title={`${series.name} - Alternate View`}
                       data-lightbox-badge={`${series.code} Series`}
-                      class="flex h-14 w-20 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 p-1.5 hover:border-slate-400"
+                      class="block h-14 w-20 shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 p-1.5 hover:border-slate-400"
                     >
-                      <img src={series.secondaryImage} alt={series.shortName} class="max-h-full max-w-full object-contain" />
+                      <img src={series.secondaryImage} alt={series.shortName} class="block h-full w-full object-contain object-center" />
                     </button>
                     <span class="text-xs text-slate-500">Tap product image to zoom</span>
                   </div>

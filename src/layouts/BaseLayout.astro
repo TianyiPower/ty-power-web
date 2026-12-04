@@ -61,59 +61,69 @@ const jsonLd = {
   <body class="min-h-screen bg-slate-50 text-slate-900 pb-20 md:pb-0 selection:bg-blue-700 selection:text-white">
     <slot />
 
-    <!-- Global Fullscreen Image Lightbox (Mobile-Optimized for Factory & Certificates) -->
+    <!-- Global Fullscreen Image Lightbox (Pinned Header & Bottom Controls so buttons NEVER shift) -->
     <div
       id="global-lightbox"
-      class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/92 p-4 backdrop-blur-xs opacity-0 transition-opacity duration-200"
+      class="fixed inset-0 z-50 hidden h-[100dvh] w-full flex-col justify-between bg-slate-950/95 backdrop-blur-xs opacity-0 transition-opacity duration-200"
       role="dialog"
       aria-modal="true"
       aria-label="Image preview"
     >
-      <div class="relative flex w-full max-w-4xl flex-col items-center">
-        <div class="mb-3 flex w-full items-center justify-between gap-4 text-white">
-          <div class="min-w-0">
-            <p id="lightbox-badge" class="font-mono-num text-xs text-slate-400"></p>
-            <h3 id="lightbox-title" class="truncate text-sm font-medium sm:text-base"></h3>
+      <!-- Pinned Top Bar -->
+      <div class="mx-auto flex w-full max-w-4xl shrink-0 items-center justify-between gap-4 px-4 pt-4 pb-2 text-white sm:px-6">
+        <div class="min-w-0">
+          <p id="lightbox-badge" class="font-mono-num h-4 truncate text-xs text-slate-400"></p>
+          <h3 id="lightbox-title" class="truncate text-sm font-medium sm:text-base"></h3>
+        </div>
+        <button
+          id="lightbox-close"
+          type="button"
+          class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/20 active:scale-95"
+          aria-label="Close preview"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Fixed-Flex Center Image Stage (Absolute inner frame isolates intrinsic image size 100%) -->
+      <div
+        id="lightbox-stage"
+        class="relative mx-auto min-h-0 w-full max-w-4xl flex-1"
+      >
+        <div class="absolute inset-x-4 inset-y-2 overflow-hidden rounded-xl border border-white/10 bg-slate-900 sm:inset-x-6">
+          <div class="absolute inset-3 sm:inset-5">
+            <img
+              id="lightbox-img"
+              src=""
+              alt=""
+              class="block h-full w-full select-none object-contain object-center"
+            />
           </div>
-          <button
-            id="lightbox-close"
-            type="button"
-            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/20 active:scale-95"
-            aria-label="Close preview"
-          >
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
         </div>
+      </div>
 
-        <div class="relative flex max-h-[72vh] w-full items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-slate-900 p-2 sm:p-4">
-          <img
-            id="lightbox-img"
-            src=""
-            alt=""
-            class="max-h-[68vh] w-auto max-w-full rounded object-contain"
-          />
-        </div>
+      <!-- Pinned Bottom Caption & Navigation Bar (Position never jumps!) -->
+      <div class="pb-safe mx-auto flex w-full max-w-4xl shrink-0 flex-col items-center px-4 pt-2 sm:px-6 sm:pb-6">
+        <p id="lightbox-desc" class="line-clamp-2 min-h-[2.25rem] text-center text-xs leading-snug text-slate-300 sm:text-sm"></p>
 
-        <p id="lightbox-desc" class="mt-3 text-center text-xs text-slate-300 sm:text-sm"></p>
-
-        <div id="lightbox-nav" class="mt-4 flex items-center gap-3">
+        <div id="lightbox-nav" class="mt-2 flex h-12 w-full max-w-xs items-center justify-between gap-3">
           <button
             id="lightbox-prev"
             type="button"
-            class="flex h-11 items-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-4 text-xs font-medium text-white transition-colors hover:bg-white/20 active:scale-95"
+            class="flex h-11 min-w-[104px] items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-4 text-xs font-medium text-white transition-colors hover:bg-white/20 active:scale-95"
           >
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
             </svg>
             Previous
           </button>
-          <span id="lightbox-counter" class="font-mono-num min-w-[60px] text-center text-xs text-slate-400"></span>
+          <span id="lightbox-counter" class="font-mono-num min-w-[56px] text-center text-xs text-slate-300"></span>
           <button
             id="lightbox-next"
             type="button"
-            class="flex h-11 items-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-4 text-xs font-medium text-white transition-colors hover:bg-white/20 active:scale-95"
+            class="flex h-11 min-w-[104px] items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-4 text-xs font-medium text-white transition-colors hover:bg-white/20 active:scale-95"
           >
             Next
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -135,6 +145,7 @@ const jsonLd = {
 
       function setupLightbox() {
         const modal = document.getElementById('global-lightbox');
+        const stageEl = document.getElementById('lightbox-stage');
         const imgEl = document.getElementById('lightbox-img') as HTMLImageElement | null;
         const titleEl = document.getElementById('lightbox-title');
         const badgeEl = document.getElementById('lightbox-badge');
@@ -157,13 +168,12 @@ const jsonLd = {
           imgEl.alt = item.title;
           titleEl.textContent = item.title;
           badgeEl.textContent = item.badge;
-          descEl.textContent = item.desc;
-          descEl.style.display = item.desc ? 'block' : 'none';
+          descEl.textContent = item.desc || '';
           if (activeItems.length > 1) {
-            navEl.style.display = 'flex';
+            navEl.style.visibility = 'visible';
             counterEl.textContent = `${currentIndex + 1} / ${activeItems.length}`;
           } else {
-            navEl.style.display = 'none';
+            navEl.style.visibility = 'hidden';
           }
         }
 
@@ -217,7 +227,7 @@ const jsonLd = {
 
         closeBtn?.addEventListener('click', closeModal);
         modal.addEventListener('click', (e) => {
-          if (e.target === modal) closeModal();
+          if (e.target === modal || e.target === stageEl) closeModal();
         });
         prevBtn?.addEventListener('click', () => {
           if (!activeItems.length) return;
@@ -229,6 +239,21 @@ const jsonLd = {
           currentIndex = (currentIndex + 1) % activeItems.length;
           renderCurrent();
         });
+
+        // Mobile touch swipe left/right inside lightbox
+        let touchStartX = 0;
+        modal.addEventListener('touchstart', (e) => {
+          touchStartX = e.changedTouches[0]?.screenX || 0;
+        }, { passive: true });
+        modal.addEventListener('touchend', (e) => {
+          if (activeItems.length <= 1) return;
+          const deltaX = (e.changedTouches[0]?.screenX || 0) - touchStartX;
+          if (Math.abs(deltaX) > 48) {
+            if (deltaX < 0) nextBtn?.click();
+            else prevBtn?.click();
+          }
+        }, { passive: true });
+
         document.addEventListener('keydown', (e) => {
           if (modal.classList.contains('hidden')) return;
           if (e.key === 'Escape') closeModal();
