@@ -1,0 +1,128 @@
+---
+import { certificatesList } from '../data/siteData';
+
+const intlCount = certificatesList.filter((c) => c.category === 'international').length;
+const honorCount = certificatesList.filter((c) => c.category === 'honor').length;
+---
+
+<section id="certifications" class="scroll-mt-16 border-b border-slate-200/80 bg-white py-12 sm:py-16 lg:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div class="max-w-2xl">
+        <p class="font-mono-num text-xs font-medium text-blue-700">03 / Honors & Certifications</p>
+        <h2 class="mt-2 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+          Verified Quality Systems & National Credentials
+        </h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+          Certified under ISO 9001, OHSMS, CE, SGS, UL safety standards, and MSDS maritime/air export requirements, alongside National High-Tech Enterprise recognition.
+        </p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="no-scrollbar flex items-center gap-2 overflow-x-auto">
+        <button
+          type="button"
+          data-cert-filter="all"
+          class="cert-filter-btn inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-slate-900 bg-slate-900 px-3.5 text-xs font-medium text-white transition-colors"
+        >
+          <span>All</span>
+          <span class="font-mono-num opacity-75">{certificatesList.length}</span>
+        </button>
+        <button
+          type="button"
+          data-cert-filter="international"
+          class="cert-filter-btn inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 text-xs font-medium text-slate-600 transition-colors hover:border-slate-300 hover:text-slate-900"
+        >
+          <span>ISO / CE / SGS / Export</span>
+          <span class="font-mono-num opacity-75">{intlCount}</span>
+        </button>
+        <button
+          type="button"
+          data-cert-filter="honor"
+          class="cert-filter-btn inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 text-xs font-medium text-slate-600 transition-colors hover:border-slate-300 hover:text-slate-900"
+        >
+          <span>Enterprise Honors</span>
+          <span class="font-mono-num opacity-75">{honorCount}</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Compliance Highlights Banner -->
+    <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-xl border border-slate-200/90 bg-slate-50 px-4 py-3 text-xs text-slate-700">
+      <span class="font-medium text-slate-900">Export Compliance Ready:</span>
+      <span class="font-mono-num">ISO 9001</span>
+      <span class="font-mono-num">CE Conformity</span>
+      <span class="font-mono-num">UL Recognized (Since 2018)</span>
+      <span class="font-mono-num">SGS Tested</span>
+      <span class="font-mono-num">MSDS Sea/Air Transport</span>
+    </div>
+
+    <!-- 2-Column Mobile Grid / 4-5 Column Desktop Framed Certificates -->
+    <div class="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 sm:gap-4">
+      {
+        certificatesList.map((cert) => (
+          <button
+            type="button"
+            data-cert-category={cert.category}
+            data-lightbox-group="certificates"
+            data-lightbox-src={cert.image}
+            data-lightbox-title={cert.title}
+            data-lightbox-badge={cert.badge}
+            data-lightbox-desc="Original qualification document issued to Hebei Tianyi Electric Appliance Co., Ltd."
+            class="cert-card group flex flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-white text-left transition-colors hover:border-slate-300 focus:outline-none"
+          >
+            <div class="relative flex aspect-[3/4] w-full items-center justify-center bg-slate-100/80 p-3 sm:p-4">
+              <img
+                src={cert.image}
+                alt={cert.title}
+                class="max-h-full max-w-full rounded-xs object-contain shadow-xs transition-opacity duration-200 group-hover:opacity-90"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="font-mono-num absolute top-2 left-2 rounded bg-white/95 px-1.5 py-0.5 text-[10px] font-medium text-slate-700 shadow-2xs">
+                {cert.badge}
+              </span>
+            </div>
+            <div class="flex flex-1 flex-col justify-between border-t border-slate-100 p-3">
+              <h3 class="line-clamp-2 text-xs leading-snug font-medium text-slate-800 sm:text-sm">
+                {cert.title}
+              </h3>
+              <p class="font-mono-num mt-2 text-[11px] text-blue-700">Tap to inspect →</p>
+            </div>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const certBtns = document.querySelectorAll('[data-cert-filter]');
+  const certCards = document.querySelectorAll('.cert-card');
+
+  certBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.getAttribute('data-cert-filter');
+      certBtns.forEach((b) => {
+        const active = b === btn;
+        b.className = `cert-filter-btn inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border px-3.5 text-xs font-medium transition-colors ${
+          active
+            ? 'border-slate-900 bg-slate-900 text-white'
+            : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900'
+        }`;
+      });
+
+      certCards.forEach((card) => {
+        const cat = card.getAttribute('data-cert-category');
+        if (selected === 'all' || cat === selected) {
+          card.classList.remove('hidden');
+          card.classList.add('flex');
+        } else {
+          card.classList.remove('flex');
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+</script>

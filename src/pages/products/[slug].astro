@@ -1,0 +1,280 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import ContactFooter from '../../components/ContactFooter.astro';
+import MobileBottomBar from '../../components/MobileBottomBar.astro';
+import { productSeriesList, companyInfo, type ProductSeries } from '../../data/siteData';
+
+export function getStaticPaths() {
+  return productSeriesList.map((series) => ({
+    params: { slug: series.slug },
+    props: { series },
+  }));
+}
+
+interface Props {
+  series: ProductSeries;
+}
+
+const { series } = Astro.props;
+const otherSeries = productSeriesList.filter((s) => s.slug !== series.slug);
+const seriesQuoteUrl = `${companyInfo.contact.whatsappUrl}?text=${encodeURIComponent(
+  `Hello Tianyi Power, please share datasheet and quotation for ${series.name}.`
+)}`;
+---
+
+<BaseLayout
+  title={`${series.name} | ${companyInfo.shortName}`}
+  description={`${series.summary} Voltage: ${series.voltageRange}, Capacity: ${series.capacityRange}.`}
+>
+  <Header isSubpage={true} />
+
+  <main class="bg-slate-50">
+    <!-- Top Breadcrumb & Series Hero -->
+    <section class="border-b border-slate-200/80 bg-white py-6 sm:py-10">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center gap-2 text-xs text-slate-500">
+          <a href="/#products" class="inline-flex items-center gap-1 font-medium text-slate-700 hover:text-slate-950">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            All Battery Series
+          </a>
+          <span>/</span>
+          <span class="font-mono-num text-slate-400">{series.code} Series</span>
+        </div>
+
+        <div class="mt-5 grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10">
+          <!-- Product Visual Stage -->
+          <div class="lg:col-span-5">
+            <div class="overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-7">
+              <button
+                type="button"
+                data-lightbox-group="series-detail"
+                data-lightbox-src={series.image}
+                data-lightbox-title={series.name}
+                data-lightbox-badge={`${series.code} Series`}
+                data-lightbox-desc={`${series.voltageRange} · ${series.capacityRange}`}
+                class="flex aspect-[16/11] w-full items-center justify-center focus:outline-none"
+              >
+                <img
+                  src={series.image}
+                  alt={series.name}
+                  class="max-h-full max-w-full object-contain"
+                  loading="eager"
+                />
+              </button>
+
+              {
+                series.secondaryImage && (
+                  <div class="mt-4 flex items-center gap-3 border-t border-slate-100 pt-3">
+                    <button
+                      type="button"
+                      data-lightbox-group="series-detail"
+                      data-lightbox-src={series.secondaryImage}
+                      data-lightbox-title={`${series.name} - Alternate View`}
+                      data-lightbox-badge={`${series.code} Series`}
+                      class="flex h-14 w-20 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 p-1.5 hover:border-slate-400"
+                    >
+                      <img src={series.secondaryImage} alt={series.shortName} class="max-h-full max-w-full object-contain" />
+                    </button>
+                    <span class="text-xs text-slate-500">Tap product image to zoom</span>
+                  </div>
+                )
+              }
+            </div>
+          </div>
+
+          <!-- Series Info & Specs -->
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2 rounded-md bg-slate-100 px-2.5 py-1">
+              <span class="font-mono-num text-xs font-semibold text-slate-900">{series.code}</span>
+              <span class="text-xs text-slate-600">{series.groupLabel}</span>
+            </div>
+
+            <h1 class="mt-3 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+              {series.name}
+            </h1>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+              {series.summary}
+            </p>
+
+            <!-- Spec Strip -->
+            <div class="mt-5 grid grid-cols-3 gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3.5 sm:p-4">
+              <div>
+                <p class="text-[11px] text-slate-500">Voltage</p>
+                <p class="font-mono-num mt-0.5 text-xs font-semibold text-slate-900 sm:text-sm">{series.voltageRange}</p>
+              </div>
+              <div>
+                <p class="text-[11px] text-slate-500">Capacity Range</p>
+                <p class="font-mono-num mt-0.5 text-xs font-semibold text-slate-900 sm:text-sm">{series.capacityRange}</p>
+              </div>
+              <div>
+                <p class="text-[11px] text-slate-500">Models</p>
+                <p class="font-mono-num mt-0.5 text-xs font-semibold text-slate-900 sm:text-sm">{series.modelCount} Published</p>
+              </div>
+            </div>
+
+            <!-- Engineering Features -->
+            <ul class="mt-5 space-y-2">
+              {
+                series.highlights.map((pt) => (
+                  <li class="flex items-start gap-2.5 text-xs text-slate-700 sm:text-sm">
+                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-700" />
+                    <span>{pt}</span>
+                  </li>
+                ))
+              }
+            </ul>
+
+            <!-- Applications -->
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              {
+                series.applications.map((app) => (
+                  <span class="rounded-md border border-slate-200/80 bg-white px-2.5 py-1 text-xs text-slate-600">
+                    {app}
+                  </span>
+                ))
+              }
+            </div>
+
+            <!-- Primary CTA -->
+            <div class="mt-6 flex flex-col gap-2.5 sm:flex-row">
+              <a
+                href={seriesQuoteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-slate-900 px-5 text-xs font-medium text-white hover:bg-slate-800 sm:text-sm"
+              >
+                <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                Request Quotation & Datasheet
+              </a>
+              <a
+                href={companyInfo.brochureUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-5 text-xs font-medium text-slate-800 hover:bg-slate-50 sm:text-sm"
+              >
+                Download PDF Catalog
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Model Specifications Section (Mobile Stacked Cards + Desktop Table) -->
+    <section class="py-10 sm:py-14">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 class="text-lg font-semibold text-slate-900 sm:text-xl">
+            Model Specifications ({series.models.length} Configurations)
+          </h2>
+          <span class="font-mono-num text-xs text-slate-500">OEM label available</span>
+        </div>
+
+        <!-- Mobile-First Card List (< 640px: Zero horizontal scrolling needed!) -->
+        <div class="mt-4 space-y-2.5 sm:hidden">
+          {
+            series.models.map((m) => {
+              const quoteLink = `${companyInfo.contact.whatsappUrl}?text=${encodeURIComponent(
+                `Hello Tianyi Power, please quote model: ${m.model} (${m.voltageCapacity}).`
+              )}`;
+              return (
+                <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3.5">
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-mono-num text-sm font-semibold text-slate-900">{m.model}</span>
+                      <span class="font-mono-num rounded bg-slate-100 px-1.5 py-0.5 text-[11px] text-slate-700">
+                        {m.voltageCapacity}
+                      </span>
+                    </div>
+                    <p class="font-mono-num mt-1 text-xs text-slate-500">
+                      {m.dimensions} · {m.terminal}
+                    </p>
+                  </div>
+                  <a
+                    href={quoteLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex h-9 shrink-0 items-center rounded-lg bg-slate-900 px-3 text-xs font-medium text-white active:bg-slate-800"
+                  >
+                    Quote
+                  </a>
+                </div>
+              );
+            })
+          }
+        </div>
+
+        <!-- Tablet & Desktop Clean Engineering Table (>= 640px) -->
+        <div class="mt-5 hidden overflow-hidden rounded-xl border border-slate-200 bg-white sm:block">
+          <table class="w-full border-collapse text-left text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-xs font-medium text-slate-500">
+                <th class="px-5 py-3.5">Model Number</th>
+                <th class="px-5 py-3.5">Nominal Voltage & Capacity</th>
+                <th class="px-5 py-3.5">Dimensions (L × W × H)</th>
+                <th class="px-5 py-3.5">Terminal / Interface</th>
+                <th class="px-5 py-3.5 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              {
+                series.models.map((m) => {
+                  const quoteLink = `${companyInfo.contact.whatsappUrl}?text=${encodeURIComponent(
+                    `Hello Tianyi Power, please quote model: ${m.model} (${m.voltageCapacity}).`
+                  )}`;
+                  return (
+                    <tr class="transition-colors hover:bg-slate-50/80">
+                      <td class="font-mono-num px-5 py-3.5 font-semibold text-slate-900">{m.model}</td>
+                      <td class="font-mono-num px-5 py-3.5 text-slate-700">{m.voltageCapacity}</td>
+                      <td class="font-mono-num px-5 py-3.5 text-slate-600">{m.dimensions}</td>
+                      <td class="font-mono-num px-5 py-3.5 text-slate-600">{m.terminal}</td>
+                      <td class="px-5 py-3.5 text-right">
+                        <a
+                          href={quoteLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex h-8 items-center rounded-md border border-slate-200 bg-white px-3 text-xs font-medium text-slate-800 transition-colors hover:border-slate-900 hover:bg-slate-900 hover:text-white"
+                        >
+                          Inquire
+                        </a>
+                      </td>
+                    </tr>
+                  );
+                })
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Switch to Other Product Series -->
+        <div class="mt-12">
+          <h3 class="text-sm font-semibold text-slate-900 sm:text-base">Explore Other Tianyi Battery Series</h3>
+          <div class="no-scrollbar -mx-4 mt-3.5 flex gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 lg:grid-cols-6 sm:px-0">
+            {
+              otherSeries.map((item) => (
+                <a
+                  href={`/products/${item.slug}`}
+                  class="flex w-44 shrink-0 flex-col justify-between rounded-xl border border-slate-200 bg-white p-3.5 transition-colors hover:border-slate-400 sm:w-auto"
+                >
+                  <div>
+                    <span class="font-mono-num rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-slate-800">
+                      {item.code}
+                    </span>
+                    <p class="mt-2 text-xs font-semibold text-slate-900">{item.shortName}</p>
+                  </div>
+                  <p class="font-mono-num mt-2 text-[11px] text-slate-500">{item.capacityRange}</p>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <ContactFooter />
+  <MobileBottomBar isSubpage={true} />
+</BaseLayout>

@@ -1,0 +1,243 @@
+---
+import '../styles/global.css';
+import { companyInfo } from '../data/siteData';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${companyInfo.shortName} | ${companyInfo.tagline}`,
+  description = companyInfo.heroSubtitle,
+} = Astro.props;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: companyInfo.name,
+  alternateName: companyInfo.shortName,
+  url: 'https://tianyipowerglobal.com',
+  logo: companyInfo.logoDark,
+  foundingDate: '2001',
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: companyInfo.contact.phone,
+    contactType: 'sales',
+    email: companyInfo.contact.email,
+    availableLanguage: ['English', 'Chinese'],
+  },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Dongzhuang Industrial Zone, Julu County',
+    addressLocality: 'Xingtai',
+    addressRegion: 'Hebei',
+    addressCountry: 'CN',
+  },
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0c1524" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://tianyipowerglobal.com/uploads/images/20260804/4ad5a538739ff5f3cf32603b33bc3251.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="min-h-screen bg-slate-50 text-slate-900 pb-20 md:pb-0 selection:bg-blue-700 selection:text-white">
+    <slot />
+
+    <!-- Global Fullscreen Image Lightbox (Mobile-Optimized for Factory & Certificates) -->
+    <div
+      id="global-lightbox"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/92 p-4 backdrop-blur-xs opacity-0 transition-opacity duration-200"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Image preview"
+    >
+      <div class="relative flex w-full max-w-4xl flex-col items-center">
+        <div class="mb-3 flex w-full items-center justify-between gap-4 text-white">
+          <div class="min-w-0">
+            <p id="lightbox-badge" class="font-mono-num text-xs text-slate-400"></p>
+            <h3 id="lightbox-title" class="truncate text-sm font-medium sm:text-base"></h3>
+          </div>
+          <button
+            id="lightbox-close"
+            type="button"
+            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/20 active:scale-95"
+            aria-label="Close preview"
+          >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="relative flex max-h-[72vh] w-full items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-slate-900 p-2 sm:p-4">
+          <img
+            id="lightbox-img"
+            src=""
+            alt=""
+            class="max-h-[68vh] w-auto max-w-full rounded object-contain"
+          />
+        </div>
+
+        <p id="lightbox-desc" class="mt-3 text-center text-xs text-slate-300 sm:text-sm"></p>
+
+        <div id="lightbox-nav" class="mt-4 flex items-center gap-3">
+          <button
+            id="lightbox-prev"
+            type="button"
+            class="flex h-11 items-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-4 text-xs font-medium text-white transition-colors hover:bg-white/20 active:scale-95"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            Previous
+          </button>
+          <span id="lightbox-counter" class="font-mono-num min-w-[60px] text-center text-xs text-slate-400"></span>
+          <button
+            id="lightbox-next"
+            type="button"
+            class="flex h-11 items-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-4 text-xs font-medium text-white transition-colors hover:bg-white/20 active:scale-95"
+          >
+            Next
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      interface LightboxEntry {
+        src: string;
+        title: string;
+        badge: string;
+        desc: string;
+        group: string;
+      }
+
+      function setupLightbox() {
+        const modal = document.getElementById('global-lightbox');
+        const imgEl = document.getElementById('lightbox-img') as HTMLImageElement | null;
+        const titleEl = document.getElementById('lightbox-title');
+        const badgeEl = document.getElementById('lightbox-badge');
+        const descEl = document.getElementById('lightbox-desc');
+        const counterEl = document.getElementById('lightbox-counter');
+        const navEl = document.getElementById('lightbox-nav');
+        const closeBtn = document.getElementById('lightbox-close');
+        const prevBtn = document.getElementById('lightbox-prev');
+        const nextBtn = document.getElementById('lightbox-next');
+
+        if (!modal || !imgEl || !titleEl || !badgeEl || !descEl || !counterEl || !navEl) return;
+
+        let activeItems: LightboxEntry[] = [];
+        let currentIndex = 0;
+
+        function renderCurrent() {
+          const item = activeItems[currentIndex];
+          if (!item || !imgEl || !titleEl || !badgeEl || !descEl || !counterEl || !navEl) return;
+          imgEl.src = item.src;
+          imgEl.alt = item.title;
+          titleEl.textContent = item.title;
+          badgeEl.textContent = item.badge;
+          descEl.textContent = item.desc;
+          descEl.style.display = item.desc ? 'block' : 'none';
+          if (activeItems.length > 1) {
+            navEl.style.display = 'flex';
+            counterEl.textContent = `${currentIndex + 1} / ${activeItems.length}`;
+          } else {
+            navEl.style.display = 'none';
+          }
+        }
+
+        function openModal(group: string, index: number) {
+          const triggers = Array.from(
+            document.querySelectorAll<HTMLElement>(`[data-lightbox-group="${group}"]`)
+          ).filter((el) => el.offsetParent !== null || group === 'factory');
+
+          activeItems = triggers.map((el) => ({
+            src: el.dataset.lightboxSrc || '',
+            title: el.dataset.lightboxTitle || '',
+            badge: el.dataset.lightboxBadge || '',
+            desc: el.dataset.lightboxDesc || '',
+            group,
+          }));
+
+          currentIndex = Math.max(0, Math.min(index, activeItems.length - 1));
+          renderCurrent();
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          requestAnimationFrame(() => {
+            modal.classList.remove('opacity-0');
+            modal.classList.add('opacity-100');
+          });
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+          if (!modal) return;
+          modal.classList.remove('opacity-100');
+          modal.classList.add('opacity-0');
+          document.body.style.overflow = '';
+          setTimeout(() => {
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+          }, 180);
+        }
+
+        document.addEventListener('click', (e) => {
+          const target = (e.target as HTMLElement).closest<HTMLElement>('[data-lightbox-group]');
+          if (target) {
+            e.preventDefault();
+            const group = target.dataset.lightboxGroup || 'default';
+            const visibleTriggers = Array.from(
+              document.querySelectorAll<HTMLElement>(`[data-lightbox-group="${group}"]`)
+            ).filter((el) => el.offsetParent !== null || group === 'factory');
+            const idx = visibleTriggers.indexOf(target);
+            openModal(group, idx >= 0 ? idx : 0);
+          }
+        });
+
+        closeBtn?.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+        prevBtn?.addEventListener('click', () => {
+          if (!activeItems.length) return;
+          currentIndex = (currentIndex - 1 + activeItems.length) % activeItems.length;
+          renderCurrent();
+        });
+        nextBtn?.addEventListener('click', () => {
+          if (!activeItems.length) return;
+          currentIndex = (currentIndex + 1) % activeItems.length;
+          renderCurrent();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (modal.classList.contains('hidden')) return;
+          if (e.key === 'Escape') closeModal();
+          if (e.key === 'ArrowLeft') prevBtn?.click();
+          if (e.key === 'ArrowRight') nextBtn?.click();
+        });
+      }
+
+      setupLightbox();
+    </script>
+  </body>
+</html>
