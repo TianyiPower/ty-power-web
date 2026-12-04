@@ -10,11 +10,11 @@ const honorCount = certificatesList.filter((c) => c.category === 'honor').length
     <!-- Section Header -->
     <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div class="max-w-2xl">
-        <p class="font-mono-num text-xs font-medium text-blue-700">03 / Honors & Certifications</p>
-        <h2 class="mt-2 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+        <p data-i18n="cert.eyebrow" class="text-xs font-medium text-blue-700">03 / Honors & Certifications</p>
+        <h2 data-i18n="cert.headline" class="mt-2 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
           Verified Quality Systems & National Credentials
         </h2>
-        <p class="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+        <p data-i18n="cert.summary" class="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
           Certified under ISO 9001, OHSMS, CE, SGS, UL safety standards, and MSDS maritime/air export requirements, alongside National High-Tech Enterprise recognition.
         </p>
       </div>
@@ -26,7 +26,7 @@ const honorCount = certificatesList.filter((c) => c.category === 'honor').length
           data-cert-filter="all"
           class="cert-filter-btn inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-slate-900 bg-slate-900 px-3.5 text-xs font-medium text-white transition-colors"
         >
-          <span>All</span>
+          <span data-i18n="cert.filter.all">All</span>
           <span class="font-mono-num opacity-75">{certificatesList.length}</span>
         </button>
         <button
@@ -34,7 +34,7 @@ const honorCount = certificatesList.filter((c) => c.category === 'honor').length
           data-cert-filter="international"
           class="cert-filter-btn inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 text-xs font-medium text-slate-600 transition-colors hover:border-slate-300 hover:text-slate-900"
         >
-          <span>ISO / CE / SGS / Export</span>
+          <span data-i18n="cert.filter.intl">ISO / CE / SGS / Export</span>
           <span class="font-mono-num opacity-75">{intlCount}</span>
         </button>
         <button
@@ -42,7 +42,7 @@ const honorCount = certificatesList.filter((c) => c.category === 'honor').length
           data-cert-filter="honor"
           class="cert-filter-btn inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 text-xs font-medium text-slate-600 transition-colors hover:border-slate-300 hover:text-slate-900"
         >
-          <span>Enterprise Honors</span>
+          <span data-i18n="cert.filter.honor">Enterprise Honors</span>
           <span class="font-mono-num opacity-75">{honorCount}</span>
         </button>
       </div>
@@ -50,12 +50,12 @@ const honorCount = certificatesList.filter((c) => c.category === 'honor').length
 
     <!-- Compliance Highlights Banner -->
     <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-xl border border-slate-200/90 bg-slate-50 px-4 py-3 text-xs text-slate-700">
-      <span class="font-medium text-slate-900">Export Compliance Ready:</span>
-      <span class="font-mono-num">ISO 9001</span>
-      <span class="font-mono-num">CE Conformity</span>
-      <span class="font-mono-num">UL Recognized (Since 2018)</span>
-      <span class="font-mono-num">SGS Tested</span>
-      <span class="font-mono-num">MSDS Sea/Air Transport</span>
+      <span data-i18n="cert.readyLabel" class="font-medium text-slate-900">Export Compliance Ready:</span>
+      <span data-i18n="cert.ready1">ISO 9001</span>
+      <span data-i18n="cert.ready2">CE Conformity</span>
+      <span data-i18n="cert.ready3">UL Recognized (Since 2018)</span>
+      <span data-i18n="cert.ready4">SGS Tested</span>
+      <span data-i18n="cert.ready5">MSDS Sea/Air Transport</span>
     </div>
 
     <!-- 2-Column Mobile Grid / 4-5 Column Desktop Framed Certificates -->
@@ -70,7 +70,9 @@ const honorCount = certificatesList.filter((c) => c.category === 'honor').length
             data-lightbox-title={cert.title}
             data-lightbox-badge={cert.badge}
             data-lightbox-desc="Original qualification document issued to Hebei Tianyi Electric Appliance Co., Ltd."
-            class="cert-card group flex flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-white text-left transition-colors hover:border-slate-300 focus:outline-none"
+            data-i18n-lb-title={`cert.${cert.id}.title`}
+            data-i18n-lb-desc="cert.origDesc"
+            class="cert-card group flex flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-white text-start transition-colors hover:border-slate-300 focus:outline-none"
           >
             <div class="relative aspect-[3/4] w-full overflow-hidden bg-slate-100/80">
               <div class="absolute inset-x-3 top-8 bottom-3 sm:inset-x-4 sm:top-9 sm:bottom-4">
@@ -82,15 +84,20 @@ const honorCount = certificatesList.filter((c) => c.category === 'honor').length
                   decoding="async"
                 />
               </div>
-              <span class="font-mono-num absolute top-2 left-2 z-10 rounded bg-white/95 px-1.5 py-0.5 text-[10px] font-medium text-slate-700 shadow-2xs">
+              <span class="font-mono-num absolute start-2 top-2 z-10 rounded bg-white/95 px-1.5 py-0.5 text-[10px] font-medium text-slate-700 shadow-2xs">
                 {cert.badge}
               </span>
             </div>
             <div class="flex flex-1 flex-col justify-between border-t border-slate-100 p-3">
-              <h3 class="line-clamp-2 text-xs leading-snug font-medium text-slate-800 sm:text-sm">
+              <h3
+                data-i18n={`cert.${cert.id}.title`}
+                class="line-clamp-2 text-xs leading-snug font-medium text-slate-800 sm:text-sm"
+              >
                 {cert.title}
               </h3>
-              <p class="font-mono-num mt-2 text-[11px] text-blue-700">Tap to inspect →</p>
+              <p data-i18n="cert.tapInspect" class="mt-2 text-[11px] font-medium text-blue-700">
+                Tap to inspect
+              </p>
             </div>
           </button>
         ))

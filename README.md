@@ -4,7 +4,8 @@ A mobile-first, lightweight industrial showcase website built for **Hebei Tianyi
 
 1. **Factory & Manufacturing** (`#factory`): Aerial campus overview, 9 verified campus & workshop production photos (mobile touch-swipe + fullscreen lightbox), and 1991–2025 manufacturing milestones.
 2. **Product Portfolio** (`#products` & `/products/[slug]`): All 7 battery series (TY AGM, TG Gel, Pb-C Lead-Carbon, HR High-Rate, FT Front-Terminal, CN Long-Life, Li-ion LFP ESS) with instant mobile bottom-sheet model lookup and one-tap WhatsApp/Email RFQ.
-3. **Honors & Certifications** (`#certifications`): 13 verified ISO 9001, CE, SGS, MSDS, and National High-Tech Enterprise credentials with fullscreen zoom preview.
+3. **Honors & Certifications** (`#certifications`): 13 verified ISO 9001, CE, SGS, MSDS, and National High-Tech Enterprise credentials with fullscreen zoom preview and pinned navigation controls.
+4. **8-Language Instant Switcher & RTL Support**: Supports **English (`en`), Simplified Chinese (`zh`), Arabic (`ar` with automatic RTL layout), Spanish (`es`), German (`de`), French (`fr`), Italian (`it`), and Russian (`ru`)** — automatically follows mobile system language on first visit and supports shareable `?lang=ar` / `?lang=es` links.
 
 ---
 
