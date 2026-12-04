@@ -6,11 +6,15 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "deploy": "astro build && wrangler deploy"
   },
   "dependencies": {
-    "astro": "^5.5.2",
     "@tailwindcss/vite": "^4.0.14",
+    "astro": "^5.5.2",
     "tailwindcss": "^4.0.14"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.0"
   }
 }
