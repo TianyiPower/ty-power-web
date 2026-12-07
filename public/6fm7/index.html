@@ -20,77 +20,29 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .back-bar {
-      position: fixed;
-      top: 14px;
-      left: 14px;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .zoom-controls {
+    .header-back {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      transform: translateY(-50%);
+      z-index: 5;
       display: inline-flex;
       align-items: center;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid #cbd5e1;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
       border-radius: 999px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.1);
-      overflow: hidden;
-    }
-
-    .zoom-btn {
-      border: none;
-      background: transparent;
-      color: #0d3280;
-      font-size: 14px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      font-size: 16px;
       font-weight: 700;
-      padding: 6px 11px;
-      cursor: pointer;
-      line-height: 1.2;
-    }
-
-    .zoom-btn:hover {
-      background: #f1f5f9;
-    }
-
-    .zoom-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: #334155;
-      padding: 0 4px;
-      min-width: 44px;
-      text-align: center;
-      cursor: pointer;
-      border: none;
-      background: transparent;
-    }
-
-    .page-zoom-wrap {
-      transform-origin: top center;
-      transition: transform 0.15s ease;
-    }
-
-    .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 13px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid #cbd5e1;
-      color: #0d3280;
-      font-size: 12.5px;
-      font-weight: 600;
       text-decoration: none;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.1);
-      transition: background 0.15s ease, transform 0.15s ease;
+      transition: background 0.15s ease;
     }
 
-    .back-btn:hover {
-      background: #ffffff;
-      transform: translateY(-1px);
+    .header-back:hover {
+      background: rgba(255, 255, 255, 0.28);
     }
 
     .viewport {
@@ -410,28 +362,7 @@
       text-decoration: underline;
     }
 
-    @media (max-width: 960px) {
-      .back-bar {
-        position: static;
-        padding: 10px 12px 0;
-        display: flex;
-        justify-content: flex-start;
-      }
-    }
-
     @media (max-width: 747px) {
-      .back-bar {
-        position: sticky;
-        top: 0;
-        background: rgba(243, 245, 248, 0.95);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        padding: 10px 14px;
-        border-bottom: 1px solid #e2e8f0;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
       .viewport {
         padding: 0;
         background: #ffffff;
@@ -445,30 +376,43 @@
       }
       .header {
         height: auto;
-        padding: 14px 16px 18px;
-        background: linear-gradient(135deg, #0d3280 0%, #0d3280 54%, #f1f1f1 54.2%, #f1f1f1 100%);
+        padding: 12px 14px 16px;
+        background: linear-gradient(135deg, #0d3280 0%, #0d3280 56%, #f1f1f1 56.2%, #f1f1f1 100%);
         border-bottom: 6px solid #0d3280;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 10px;
+        gap: 8px;
       }
       .header-blue-poly,
       .header-bottom-bar {
         display: none;
       }
+      .header-left-mobile {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .header-back {
+        position: static;
+        transform: none;
+        width: 30px;
+        height: 30px;
+        font-size: 15px;
+        flex-shrink: 0;
+      }
       .brand-block {
         position: static;
         width: auto;
-        align-items: flex-start;
+        align-items: center;
       }
       .brand-block svg {
         width: 34px;
-        height: 27px;
+        height: 29px;
       }
       .brand-name {
-        font-size: 11px;
-        margin-top: 4px;
+        font-size: 10.5px;
+        margin-top: 3px;
       }
       .header-right {
         position: static;
@@ -581,7 +525,7 @@
     }
 
     @media print {
-      .back-bar {
+      .header-back {
         display: none !important;
       }
       html, body {
@@ -592,35 +536,28 @@
       }
       .page {
         box-shadow: none;
-        zoom: 1;
       }
     }
   </style>
 </head>
 <body>
-  <div class="back-bar">
-    <a class="back-btn" href="/">← All Datasheets</a>
-    <div class="zoom-controls" aria-label="Zoom controls">
-      <button class="zoom-btn" id="zoomOut" type="button" aria-label="Zoom out">−</button>
-      <button class="zoom-label" id="zoomReset" type="button" title="Reset zoom">100%</button>
-      <button class="zoom-btn" id="zoomIn" type="button" aria-label="Zoom in">+</button>
-    </div>
-  </div>
   <div class="viewport">
-    <div class="page-zoom-wrap" id="pageZoomWrap">
     <main class="page">
       <!-- Header Banner -->
       <header class="header">
         <div class="header-blue-poly"></div>
         <div class="header-bottom-bar"></div>
 
-        <div class="brand-block">
-          <svg width="48" height="38" viewBox="0 0 64 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Tianyi Power Logo">
-  <path d="M11 4L55 4L37 36L28 36L40 13L16 13L11 4Z" fill="#FFFFFF"/>
-  <path d="M16 16L33 16L25 31L19 23L16 16Z" fill="#FFFFFF"/>
-  <path d="M24 38L34 38L27 48L20 48L24 38Z" fill="#FFFFFF"/>
+        <div class="header-left-mobile">
+          <a class="header-back" href="/" aria-label="Back to all datasheets" title="Back to all datasheets">←</a>
+          <div class="brand-block">
+            <svg width="46" height="40" viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Tianyi Power Logo">
+  <path d="M2 4H27L35 17L23 35L16 24L22 15H9L2 4Z" fill="#FFFFFF"/>
+  <path d="M32 4H43L37.5 13L32 4Z" fill="#FFFFFF"/>
+  <path d="M48 4H60L31 50L25.5 41L48 4Z" fill="#FFFFFF"/>
 </svg>
-          <div class="brand-name">TIANYI POWER</div>
+            <div class="brand-name">TIANYI POWER</div>
+          </div>
         </div>
 
         <div class="header-right">
@@ -801,23 +738,6 @@
         </div>
       </section>
     </main>
-    </div>
   </div>
-  <script>
-    (function () {
-      var wrap = document.getElementById("pageZoomWrap");
-      var label = document.getElementById("zoomReset");
-      var scale = 1;
-      function updateZoom(next) {
-        scale = Math.min(2.5, Math.max(0.6, Math.round(next * 100) / 100));
-        wrap.style.transform = scale === 1 ? "" : "scale(" + scale + ")";
-        wrap.style.transformOrigin = scale > 1 ? "top left" : "top center";
-        label.textContent = Math.round(scale * 100) + "%";
-      }
-      document.getElementById("zoomIn").addEventListener("click", function () { updateZoom(scale + 0.15); });
-      document.getElementById("zoomOut").addEventListener("click", function () { updateZoom(scale - 0.15); });
-      label.addEventListener("click", function () { updateZoom(1); });
-    })();
-  </script>
 </body>
 </html>
