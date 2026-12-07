@@ -1,0 +1,58 @@
+{
+  "company": {
+    "brand": "TIANYI POWER",
+    "tagline": ["INNOVATIVE TECHNOLOGY", "ENDURING ENDURANCE"],
+    "manufacturer": "HEBEI TIANYI ELECTRIC APPLIANCE CO., LTD",
+    "address": "Dongzhuang (Industrial Zone), 35 kilometers along Ningwei Road, north of Julu County seat,\nXingtai City, Hebei Province",
+    "email": "admin@tianyidq.com",
+    "phone": "+86 400-698-6869",
+    "website": "https://www.tianyi-power.com/"
+  },
+  "products": [
+    {
+      "slug": "6fm7",
+      "model": "6FM7(12V7AH)",
+      "headerModel": "6FM7 (12V7AH)",
+      "series": "12V",
+      "modelName": "Valve Regulated Lead-acid Battery",
+      "description": "Rechargeable and non-spillable Battery",
+      "batteryType": "Industrial Batteries",
+      "size": "151x65x100mm",
+      "capacity": "7Ah",
+      "voltage": "12V",
+      "weight": "1.83KG (± 3%)",
+      "chemistry": "Lead (Pb,PbO2,PbSO4)",
+      "image": "assets/6fm7.jpg",
+      "warning": [
+        "To reduce risk of fire or burns, do not open, do not disassemble, do not crush, do not puncture,",
+        "do not dispose in fire or water, do not short external contacts. Fire can be put out with a fire extinguisher."
+      ],
+      "hazardousComponents": [
+        {
+          "name": "Lead(Pb,PbO2,PbSO4)",
+          "cas": "7439-92-1",
+          "classification": ["Repr. 1A; H360", "STOT RE 1; H372", "STOT RE 1; H372"],
+          "concentration": "70%"
+        },
+        {
+          "name": "Sulfuric acid",
+          "cas": "7664-93-9",
+          "classification": ["Met. Corr. 1; H290", "Skin Corr. 1; H314", "Eye Dam. 1; H318"],
+          "concentration": "20%"
+        },
+        {
+          "name": "Fiberglass separator",
+          "cas": "65997-17-3",
+          "classification": ["Not classified"],
+          "concentration": "5%"
+        },
+        {
+          "name": "Container (ABS or PP)",
+          "cas": "25155-30-0",
+          "classification": ["Not classified"],
+          "concentration": "5%"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6FM7 (12V7AH) - TIANYI POWER</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: #e9edf2;
+      font-family: "Calibri", "Segoe UI", "Arial", "Helvetica Neue", sans-serif;
+      color: #111111;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .back-bar {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 50;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #cbd5e1;
+      color: #0d3280;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.1);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .back-btn:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .viewport {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 12px;
+      min-height: 100vh;
+    }
+
+    .page {
+      width: 724px;
+      min-height: 1024px;
+      background: #ffffff;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12);
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    /* Header Banner */
+    .header {
+      position: relative;
+      width: 100%;
+      height: 99px;
+      background: #f1f1f1;
+      overflow: hidden;
+    }
+
+    .header-blue-poly {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 270px;
+      height: 91px;
+      background: #0d3280;
+      clip-path: polygon(0 0, 218px 0, 263px 91px, 0 91px);
+      z-index: 2;
+    }
+
+    .header-bottom-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 9px;
+      background: #0d3280;
+      z-index: 3;
+    }
+
+    .brand-block {
+      position: absolute;
+      top: 16px;
+      left: 56px;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 132px;
+    }
+
+    .brand-name {
+      margin-top: 5px;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.7px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .header-right {
+      position: absolute;
+      top: 17px;
+      right: 45px;
+      z-index: 4;
+      text-align: right;
+      color: #0d3280;
+    }
+
+    .header-model {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      line-height: 1.15;
+      padding-bottom: 5px;
+      border-bottom: 1.5px solid #0d3280;
+      display: inline-block;
+      min-width: 216px;
+      text-align: right;
+    }
+
+    .header-tagline {
+      margin-top: 4px;
+      font-size: 8.8px;
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+      color: #0d3280;
+    }
+
+    /* Main Body */
+    .content {
+      padding: 36px 84px 36px 92px;
+    }
+
+    .doc-title {
+      font-size: 18.5px;
+      font-weight: 700;
+      color: #000000;
+      margin-bottom: 15px;
+      letter-spacing: -0.1px;
+    }
+
+    .top-grid {
+      position: relative;
+      min-height: 196px;
+    }
+
+    .spec-list-top {
+      max-width: 325px;
+    }
+
+    .spec-line {
+      font-size: 11.5px;
+      line-height: 1.25;
+      color: #111111;
+      margin-bottom: 13px;
+    }
+
+    .spec-line sub {
+      font-size: 8px;
+      vertical-align: sub;
+      line-height: 0;
+    }
+
+    .battery-photo {
+      position: absolute;
+      top: 1px;
+      right: 19px;
+      width: 210px;
+      height: 174px;
+      object-fit: contain;
+      display: block;
+      user-select: none;
+    }
+
+    .spec-list-full {
+      margin-top: 2px;
+    }
+
+    .address-row {
+      display: flex;
+      align-items: flex-start;
+      font-size: 11.5px;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .address-label {
+      white-space: pre;
+      flex-shrink: 0;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 46px;
+      font-size: 11.5px;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    /* Warning Section */
+    .warning-section {
+      margin-top: 2px;
+      margin-bottom: 14px;
+    }
+
+    .warning-heading {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .warning-text {
+      font-size: 11.2px;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    /* Icons Section */
+    .icons-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-top: 12px;
+      margin-bottom: 18px;
+      padding-right: 4px;
+    }
+
+    .icons-left {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .icons-left-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 46px;
+      padding-left: 2px;
+    }
+
+    .icon-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .pb-caption {
+      margin-top: 3px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #111111;
+    }
+
+    .extinguisher-caption {
+      margin-top: 3px;
+      font-size: 9px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: #111111;
+    }
+
+    .icons-left-bottom {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-left: 4px;
+    }
+
+    .icons-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 2px;
+    }
+
+    .bin-pb-caption {
+      margin-top: 2px;
+      font-size: 30px;
+      font-weight: 400;
+      letter-spacing: 1px;
+      line-height: 1;
+      color: #222222;
+    }
+
+    /* Hazardous Components Table */
+    .table-section {
+      margin-top: 6px;
+    }
+
+    .table-heading {
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #111111;
+    }
+
+    table.haz-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 11px;
+      line-height: 1.38;
+      color: #111111;
+    }
+
+    table.haz-table th,
+    table.haz-table td {
+      border: 1px solid #444444;
+      text-align: center;
+      vertical-align: middle;
+      padding: 6px 6px;
+      font-weight: 400;
+    }
+
+    table.haz-table th {
+      padding: 8px 6px;
+      font-size: 11.2px;
+    }
+
+    table.haz-table col.col-name { width: 37%; }
+    table.haz-table col.col-cas  { width: 17.5%; }
+    table.haz-table col.col-cls  { width: 28.5%; }
+    table.haz-table col.col-conc { width: 17%; }
+
+    .footer-url {
+      margin-top: 14px;
+      text-align: right;
+      font-size: 11px;
+    }
+
+    .footer-url a {
+      color: #163a70;
+      text-decoration: none;
+    }
+
+    .footer-url a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 960px) {
+      .back-bar {
+        position: static;
+        padding: 10px 12px 0;
+        display: flex;
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 748px) {
+      .viewport {
+        padding: 8px 0;
+        overflow-x: hidden;
+      }
+      .page {
+        zoom: calc(100vw / 724);
+      }
+    }
+
+    @media print {
+      .back-bar {
+        display: none !important;
+      }
+      html, body {
+        background: #ffffff;
+      }
+      .viewport {
+        padding: 0;
+      }
+      .page {
+        box-shadow: none;
+        zoom: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="back-bar">
+    <a class="back-btn" href="/">← All Datasheets</a>
+  </div>
+  <div class="viewport">
+    <main class="page">
+      <!-- Header Banner -->
+      <header class="header">
+        <div class="header-blue-poly"></div>
+        <div class="header-bottom-bar"></div>
+
+        <div class="brand-block">
+          <svg width="48" height="38" viewBox="0 0 64 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Tianyi Power Logo">
+  <path d="M11 4L55 4L37 36L28 36L40 13L16 13L11 4Z" fill="#FFFFFF"/>
+  <path d="M16 16L33 16L25 31L19 23L16 16Z" fill="#FFFFFF"/>
+  <path d="M24 38L34 38L27 48L20 48L24 38Z" fill="#FFFFFF"/>
+</svg>
+          <div class="brand-name">TIANYI POWER</div>
+        </div>
+
+        <div class="header-right">
+          <div class="header-model">6FM7 (12V7AH)</div>
+          <div class="header-tagline">
+            INNOVATIVE TECHNOLOGY<br />ENDURING ENDURANCE
+          </div>
+        </div>
+      </header>
+
+      <!-- Document Body -->
+      <section class="content">
+        <h1 class="doc-title">Model: 6FM7(12V7AH)</h1>
+
+        <div class="top-grid">
+          <div class="spec-list-top">
+            <p class="spec-line">Model Name: Valve Regulated Lead-acid Battery</p>
+            <p class="spec-line">Rechargeable and non-spillable Battery</p>
+            <p class="spec-line">Battery Type:Industrial Batteries</p>
+            <p class="spec-line">Battery Size: 151x65x100mm</p>
+            <p class="spec-line">Rated Capacity: 7Ah</p>
+            <p class="spec-line">Rated Voltage:12V</p>
+            <p class="spec-line">Weight: 1.83KG (± 3%)</p>
+            <p class="spec-line">Chemistry: Lead (Pb,PbO<sub>2</sub>,PbSO<sub>4</sub>)</p>
+          </div>
+
+          <img
+            class="battery-photo"
+            src="data:image/jpeg;base64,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"
+            alt="6FM7 (12V7AH) Valve Regulated Lead-acid Battery"
+          />
+        </div>
+
+        <div class="spec-list-full">
+          <p class="spec-line">Manufacturer: HEBEI TIANYI ELECTRIC APPLIANCE CO., LTD</p>
+          <div class="address-row">
+            <span class="address-label">Address: </span>
+            <span>Dongzhuang (Industrial Zone), 35 kilometers along Ningwei Road, north of Julu County seat,<br />Xingtai City, Hebei Province</span>
+          </div>
+          <div class="contact-row">
+            <span>Email: admin@tianyidq.com</span>
+            <span>Phone: +86 400-698-6869</span>
+          </div>
+        </div>
+
+        <!-- Warning -->
+        <div class="warning-section">
+          <div class="warning-heading">
+            <svg width="15" height="14" viewBox="0 0 24 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 1.5L22.8 20.5H1.2L12 1.5Z" stroke="#111111" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+              <path d="M12 8V14" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="12" cy="17.3" r="1.1" fill="#111111"/>
+            </svg>
+            <span>WARNING:</span>
+          </div>
+          <p class="warning-text">To reduce risk of fire or burns, do not open, do not disassemble, do not crush, do not puncture,</p>
+          <p class="warning-text" style="margin-bottom: 0;">do not dispose in fire or water, do not short external contacts. Fire can be put out with a fire extinguisher.</p>
+        </div>
+
+        <!-- Certification & Safety Icons -->
+        <div class="icons-section">
+          <div class="icons-left">
+            <div class="icons-left-top">
+              <div class="icon-unit">
+                <svg width="54" height="50" viewBox="0 0 100 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Pb Recycling">
+                  <path d="M43 10 L58 10 L69 29 L74 26 L68 41 L52 38 L57 35 L48 20 L38 20 Z" fill="#FFFFFF" stroke="#111111" stroke-width="3.2" stroke-linejoin="round"/>
+                  <path d="M75 46 L83 60 L75 74 L54 74 L54 80 L41 68 L54 56 L54 62 L69 62 L63 52 Z" fill="#FFFFFF" stroke="#111111" stroke-width="3.2" stroke-linejoin="round"/>
+                  <path d="M36 74 L20 74 L13 60 L23 42 L18 39 L34 33 L41 48 L36 45 L27 61 L36 61 Z" fill="#FFFFFF" stroke="#111111" stroke-width="3.2" stroke-linejoin="round"/>
+                </svg>
+                <div class="pb-caption">Pb</div>
+              </div>
+
+              <div class="icon-unit">
+                <svg width="44" height="56" viewBox="0 0 64 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Dry powder fire extinguisher">
+                  <path d="M24 10H36L42 7" stroke="#222222" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M25 14H36L42 18" stroke="#222222" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="27" y="10" width="7" height="10" fill="#222222"/>
+                  <path d="M34 15C41 15 44 19 46 25" stroke="#222222" stroke-width="2.5" fill="none"/>
+                  <polygon points="43,23 56,28 50,36 44,28" fill="#222222"/>
+                  <path d="M21 29C21 23 25 20 30.5 20C36 20 40 23 40 29V71C40 73 38.5 74 36.5 74H24.5C22.5 74 21 73 21 71V29Z" fill="#222222"/>
+                  <rect x="23" y="38" width="15" height="10" rx="1" fill="#FFFFFF"/>
+                </svg>
+                <div class="extinguisher-caption">Dry powder<br />fire extinguisher</div>
+              </div>
+            </div>
+
+            <div class="icons-left-bottom">
+              <svg width="76" height="42" viewBox="0 0 110 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="UL Recognized Component">
+                <path d="M6 54L18 8H42C51 8 56 13 56 21C56 29 50 34 42 35L52 54H38L30 36H22L17 54H6ZM24 27H36C41 27 44 25 44 21C44 18 41 16 36 16H27L24 27Z" fill="#222222"/>
+                <path d="M52 18H64V38C64 43 67 45 72 45C77 45 80 43 80 38V18H92V39C92 50 84 55 72 55C60 55 52 50 52 39V18Z" fill="#222222"/>
+                <circle cx="101" cy="14" r="7" stroke="#222222" stroke-width="1.6"/>
+                <text x="101" y="17.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="700" fill="#222222">R</text>
+              </svg>
+
+              <svg width="62" height="42" viewBox="0 0 88 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="CE Mark">
+                <path d="M36 11C22 11 12 20 12 31C12 42 22 51 36 51V43C27 43 20 38 20 31C20 24 27 19 36 19V11Z" fill="#222222"/>
+                <path d="M74 11C60 11 50 20 50 31C50 42 60 51 74 51V43C65 43 59 39 58 34H71V28H58C59 23 65 19 74 19V11Z" fill="#222222"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="icons-right">
+            <svg width="96" height="82" viewBox="0 0 110 95" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Do not dispose in regular trash - Pb">
+              <polygon points="32,22 76,22 71,72 37,72" stroke="#222222" stroke-width="2.4" fill="#FFFFFF" stroke-linejoin="round"/>
+              <path d="M28 22H80L77 15H31L28 22Z" stroke="#222222" stroke-width="2.4" fill="#FFFFFF" stroke-linejoin="round"/>
+              <rect x="48" y="10" width="12" height="5" rx="1" stroke="#222222" stroke-width="2.2" fill="#FFFFFF"/>
+              <rect x="75" y="20" width="5" height="6" fill="#222222"/>
+              <rect x="42" y="33" width="24" height="6" fill="#222222"/>
+              <circle cx="69" cy="75" r="6" stroke="#222222" stroke-width="2.4" fill="#FFFFFF"/>
+              <circle cx="69" cy="75" r="2" fill="#222222"/>
+              <rect x="38" y="72" width="5" height="7" fill="#222222"/>
+              <line x1="10" y1="14" x2="98" y2="86" stroke="#222222" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="98" y1="14" x2="10" y2="86" stroke="#222222" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+            <div class="bin-pb-caption">Pb</div>
+          </div>
+        </div>
+
+        <!-- Hazardous Components Table -->
+        <div class="table-section">
+          <h2 class="table-heading">Hazardous components</h2>
+          <table class="haz-table">
+            <colgroup>
+              <col class="col-name" />
+              <col class="col-cas" />
+              <col class="col-cls" />
+              <col class="col-conc" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th>Chemical Name</th>
+                <th>CAS-No.</th>
+                <th>Classification<br />(GB30000-2013)</th>
+                <th>Concentration</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Lead(Pb,PbO<sub>2</sub>,PbSO<sub>4</sub>)</td>
+                <td>7439-92-1</td>
+                <td>
+                  Repr. 1A; H360<br />STOT RE 1; H372<br />STOT RE 1; H372
+                </td>
+                <td>70%</td>
+              </tr>
+              <tr>
+                <td>Sulfuric acid</td>
+                <td>7664-93-9</td>
+                <td>
+                  Met. Corr. 1; H290<br />Skin Corr. 1; H314<br />Eye Dam. 1; H318
+                </td>
+                <td>20%</td>
+              </tr>
+              <tr>
+                <td>Fiberglass separator</td>
+                <td>65997-17-3</td>
+                <td>
+                  Not classified
+                </td>
+                <td>5%</td>
+              </tr>
+              <tr>
+                <td>Container (ABS or PP)</td>
+                <td>25155-30-0</td>
+                <td>
+                  Not classified
+                </td>
+                <td>5%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="footer-url">
+          <a href="https://www.tianyi-power.com/" target="_blank" rel="noopener noreferrer">https://www.tianyi-power.com/</a>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
