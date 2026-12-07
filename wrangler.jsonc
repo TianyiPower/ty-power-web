@@ -1,9 +1,9 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "home",
+  "name": "ty-power-6fm7",
   "compatibility_date": "2026-12-04",
   "assets": {
-    "directory": "./dist"
+    "directory": "./public"
   },
   "observability": {
     "enabled": true,
