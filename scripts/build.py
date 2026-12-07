@@ -61,7 +61,7 @@ def render_detail_page(company: dict, product: dict, img_uri: str) -> str:
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.5, maximum-scale=5.0, user-scalable=yes" />
   <title>{html.escape(product["headerModel"])} - {html.escape(company["brand"])}</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <style>
@@ -84,6 +84,51 @@ def render_detail_page(company: dict, product: dict, img_uri: str) -> str:
       top: 14px;
       left: 14px;
       z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }}
+
+    .zoom-controls {{
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.1);
+      overflow: hidden;
+    }}
+
+    .zoom-btn {{
+      border: none;
+      background: transparent;
+      color: #0d3280;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 6px 11px;
+      cursor: pointer;
+      line-height: 1.2;
+    }}
+
+    .zoom-btn:hover {{
+      background: #f1f5f9;
+    }}
+
+    .zoom-label {{
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      padding: 0 4px;
+      min-width: 44px;
+      text-align: center;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }}
+
+    .page-zoom-wrap {{
+      transform-origin: top center;
+      transition: transform 0.15s ease;
     }}
 
     .back-btn {{
@@ -433,13 +478,164 @@ def render_detail_page(company: dict, product: dict, img_uri: str) -> str:
       }}
     }}
 
-    @media (max-width: 748px) {{
+    @media (max-width: 747px) {{
+      .back-bar {{
+        position: sticky;
+        top: 0;
+        background: rgba(243, 245, 248, 0.95);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        padding: 10px 14px;
+        border-bottom: 1px solid #e2e8f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }}
       .viewport {{
-        padding: 8px 0;
-        overflow-x: hidden;
+        padding: 0;
+        background: #ffffff;
+        display: block;
       }}
       .page {{
-        zoom: calc(100vw / 724);
+        width: 100%;
+        min-height: auto;
+        box-shadow: none;
+        border-radius: 0;
+      }}
+      .header {{
+        height: auto;
+        padding: 14px 16px 18px;
+        background: linear-gradient(135deg, #0d3280 0%, #0d3280 54%, #f1f1f1 54.2%, #f1f1f1 100%);
+        border-bottom: 6px solid #0d3280;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }}
+      .header-blue-poly,
+      .header-bottom-bar {{
+        display: none;
+      }}
+      .brand-block {{
+        position: static;
+        width: auto;
+        align-items: flex-start;
+      }}
+      .brand-block svg {{
+        width: 34px;
+        height: 27px;
+      }}
+      .brand-name {{
+        font-size: 11px;
+        margin-top: 4px;
+      }}
+      .header-right {{
+        position: static;
+        text-align: right;
+      }}
+      .header-model {{
+        font-size: 16px;
+        min-width: auto;
+        padding-bottom: 3px;
+      }}
+      .header-tagline {{
+        font-size: 7.5px;
+      }}
+      .content {{
+        padding: 20px 16px 28px;
+      }}
+      .doc-title {{
+        font-size: 20px;
+        margin-bottom: 12px;
+      }}
+      .top-grid {{
+        display: flex;
+        flex-direction: column-reverse;
+        min-height: auto;
+        gap: 14px;
+        margin-bottom: 6px;
+      }}
+      .battery-photo {{
+        position: static;
+        width: 100%;
+        max-width: 240px;
+        height: auto;
+        margin: 4px auto 6px;
+      }}
+      .spec-list-top {{
+        max-width: 100%;
+      }}
+      .spec-line {{
+        font-size: 14px;
+        line-height: 1.45;
+        margin-bottom: 8px;
+      }}
+      .address-row {{
+        font-size: 14px;
+        line-height: 1.45;
+        margin-bottom: 8px;
+        flex-direction: column;
+        gap: 2px;
+      }}
+      .contact-row {{
+        font-size: 14px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        margin-bottom: 14px;
+      }}
+      .warning-section {{
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 12px 14px;
+        margin-bottom: 18px;
+      }}
+      .warning-heading {{
+        font-size: 14px;
+        margin-bottom: 6px;
+      }}
+      .warning-text {{
+        font-size: 13.5px;
+        line-height: 1.45;
+        margin-bottom: 6px;
+      }}
+      .icons-section {{
+        flex-wrap: wrap;
+        gap: 18px;
+        justify-content: space-around;
+        padding: 8px 0;
+      }}
+      .icons-left {{
+        align-items: center;
+      }}
+      .icons-left-top {{
+        gap: 28px;
+        padding-left: 0;
+      }}
+      .icons-left-bottom {{
+        padding-left: 0;
+      }}
+      .table-heading {{
+        font-size: 14.5px;
+        margin-bottom: 8px;
+      }}
+      .table-scroll {{
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }}
+      table.haz-table {{
+        min-width: 520px;
+        font-size: 12.5px;
+      }}
+      table.haz-table th {{
+        font-size: 12.5px;
+      }}
+      .footer-url {{
+        margin-top: 18px;
+        text-align: center;
+        font-size: 13px;
       }}
     }}
 
@@ -463,8 +659,14 @@ def render_detail_page(company: dict, product: dict, img_uri: str) -> str:
 <body>
   <div class="back-bar">
     <a class="back-btn" href="/">← All Datasheets</a>
+    <div class="zoom-controls" aria-label="Zoom controls">
+      <button class="zoom-btn" id="zoomOut" type="button" aria-label="Zoom out">−</button>
+      <button class="zoom-label" id="zoomReset" type="button" title="Reset zoom">100%</button>
+      <button class="zoom-btn" id="zoomIn" type="button" aria-label="Zoom in">+</button>
+    </div>
   </div>
   <div class="viewport">
+    <div class="page-zoom-wrap" id="pageZoomWrap">
     <main class="page">
       <!-- Header Banner -->
       <header class="header">
@@ -594,6 +796,7 @@ def render_detail_page(company: dict, product: dict, img_uri: str) -> str:
         <!-- Hazardous Components Table -->
         <div class="table-section">
           <h2 class="table-heading">Hazardous components</h2>
+          <div class="table-scroll">
           <table class="haz-table">
             <colgroup>
               <col class="col-name" />
@@ -613,6 +816,7 @@ def render_detail_page(company: dict, product: dict, img_uri: str) -> str:
 {table_body_html}
             </tbody>
           </table>
+          </div>
         </div>
 
         <div class="footer-url">
@@ -620,7 +824,24 @@ def render_detail_page(company: dict, product: dict, img_uri: str) -> str:
         </div>
       </section>
     </main>
+    </div>
   </div>
+  <script>
+    (function () {{
+      var wrap = document.getElementById("pageZoomWrap");
+      var label = document.getElementById("zoomReset");
+      var scale = 1;
+      function updateZoom(next) {{
+        scale = Math.min(2.5, Math.max(0.6, Math.round(next * 100) / 100));
+        wrap.style.transform = scale === 1 ? "" : "scale(" + scale + ")";
+        wrap.style.transformOrigin = scale > 1 ? "top left" : "top center";
+        label.textContent = Math.round(scale * 100) + "%";
+      }}
+      document.getElementById("zoomIn").addEventListener("click", function () {{ updateZoom(scale + 0.15); }});
+      document.getElementById("zoomOut").addEventListener("click", function () {{ updateZoom(scale - 0.15); }});
+      label.addEventListener("click", function () {{ updateZoom(1); }});
+    }})();
+  </script>
 </body>
 </html>
 """
@@ -676,7 +897,7 @@ def render_home_page(company: dict, products: list, images: dict) -> str:
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.5, maximum-scale=5.0, user-scalable=yes" />
   <title>Product Technical Datasheets - {html.escape(company["brand"])}</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <style>
@@ -1015,18 +1236,75 @@ def render_home_page(company: dict, products: list, images: dict) -> str:
 
     @media (max-width: 700px) {{
       .banner-blue-bg {{
-        width: 100%;
-        height: 72px;
-        clip-path: none;
+        display: none;
+      }}
+      .top-banner {{
+        background: #f1f1f1;
+        border-bottom: 5px solid #0d3280;
       }}
       .banner-inner {{
         flex-direction: column;
-        align-items: flex-start;
-        padding: 14px 16px;
+        align-items: stretch;
+        padding: 0;
+        gap: 0;
+      }}
+      .brand-group {{
+        background: #0d3280;
+        padding: 12px 16px;
+      }}
+      .brand-group svg {{
+        width: 38px;
+        height: 30px;
+      }}
+      .brand-title {{
+        font-size: 16px;
       }}
       .banner-right {{
         text-align: left;
-        margin-top: 8px;
+        width: 100%;
+        padding: 10px 16px 12px;
+      }}
+      .page-heading {{
+        font-size: 18px;
+      }}
+      .container {{
+        padding: 16px 14px 36px;
+      }}
+      .toolbar {{
+        padding: 12px;
+        gap: 10px;
+        margin-bottom: 16px;
+      }}
+      .search-wrap {{
+        max-width: 100%;
+      }}
+      .search-input {{
+        font-size: 16px;
+        padding: 10px 12px;
+      }}
+      .filters {{
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 2px;
+      }}
+      .chip {{
+        white-space: nowrap;
+        min-height: 38px;
+        padding: 8px 14px;
+      }}
+      .grid {{
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }}
+      .btn-primary,
+      .btn-secondary {{
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14.5px;
       }}
     }}
   </style>
